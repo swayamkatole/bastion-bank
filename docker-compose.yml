@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: bastion
+      POSTGRES_USER: bastion
+      POSTGRES_PASSWORD: bastion_local   # local only
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bastion -d bastion"]
+      interval: 5s
+      retries: 10
+volumes:
+  pgdata:

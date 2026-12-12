@@ -1,0 +1,9 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: ledger
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/bastion}
+    username: ${DB_USER:bastion}
+    password: ${DB_PASSWORD:bastion_local}
