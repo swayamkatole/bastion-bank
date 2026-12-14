@@ -5,5 +5,11 @@ spring:
     name: ledger
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/bastion}
-    username: ${DB_USER:bastion}
-    password: ${DB_PASSWORD:bastion_local}
+    username: ${DB_USER:ledger_app}
+    password: ${DB_APP_PASSWORD:ledger_app_local}
+  flyway:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/bastion}
+    user: ${DB_OWNER:bastion}
+    password: ${DB_OWNER_PASSWORD:bastion_local}
+    placeholders:
+      appPassword: ${DB_APP_PASSWORD:ledger_app_local}
