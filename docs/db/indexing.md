@@ -1,0 +1,4 @@
+]633;E;{   echo "# Index demo: account history"\x3b   echo "Synthetic data: 1,000,000 rows, 10,000 accounts, local PostgreSQL 16. Index: (account_id, id)."\x3b   echo '```'\x0adocker compose exec -T postgres psql -U bastion -d bastion -q <<SQL\x0aDROP TABLE IF EXISTS idx_demo\x3b\x0aCREATE TABLE idx_demo AS SELECT g::bigint AS id, g % 10000 AS account_id, g % 500 AS amount_paise FROM generate_series(1,1000000) g\x3b\x0aALTER TABLE idx_demo ADD PRIMARY KEY (id)\x3b\x0aANALYZE idx_demo\x3b\x0a\\echo BEFORE\x0a$Q\x0aCREATE INDEX ON idx_demo (account_id, id)\x3b\x0aANALYZE idx_demo\x3b\x0a\\echo AFTER\x0a$Q\x0aDROP TABLE idx_demo\x3b\x0aSQL\x0aecho '```'\x3b } > docs/db/indexing.md;595f5b42-6c31-45a3-a98b-e8240f2afb6a]633;C# Index demo: account history
+Synthetic data: 1,000,000 rows, 10,000 accounts, local PostgreSQL 16. Index: (account_id, id).
+```
+```
